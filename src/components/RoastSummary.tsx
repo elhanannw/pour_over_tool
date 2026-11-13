@@ -36,6 +36,11 @@ export default function RoastSummary({ recipe, today }: { recipe: Recipe; today:
         )}
       </p>
       <BrewTemperature profile={recipe.roastProfile} />
+      {window?.pourDelaySeconds != null && (
+        <p className="pour-delay">
+          Recommended wait between pours <strong>{window.pourDelaySeconds} seconds</strong>
+        </p>
+      )}
       {window ? (
         <div className={`roast-status roast-status--${window.state}`}>
           <strong>

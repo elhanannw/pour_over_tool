@@ -338,7 +338,8 @@ h1 em {
 .roast-summary {
   margin: 14px 0;
 }
-.brew-temperature {
+.brew-temperature,
+.pour-delay {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -348,7 +349,8 @@ h1 em {
   font-size: 12px;
   line-height: 1.6;
 }
-.brew-temperature strong {
+.brew-temperature strong,
+.pour-delay strong {
   color: var(--text);
   font-size: 16px;
 }

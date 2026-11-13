@@ -16,6 +16,8 @@ The default recipe uses 15g coffee and 255g water. Its three pours add 75g, 120g
 
 Roast guidance uses your local date. Light, medium light, medium, medium dark and dark roasts rest for 14, 12, 10, 7 and 5 days respectively. The status is grey while resting, green from the rest day, yellow at two calendar months after roasting and red at three calendar months. Month-end anniversaries use the last day of a shorter month. These are starting points for your own taste preferences. Roast details are optional and stay with recipes, brew history and backups.
 
+Recommended waits between pours are measured from the optimal brew date (roast date plus the profile's rest days): 45 seconds on days 0–9, 30 seconds on days 10–19 and 20 seconds from day 20 onward. Resting beans show no wait recommendation. Both a roast date and profile are required. Guidance follows the current local date in the editor, saved recipes, brew history and Brew Mode; it does not add a countdown or advance pours automatically.
+
 ## Run locally
 
 Use Node.js 24 and npm.

@@ -19,6 +19,29 @@ describe('brew interactions', () => {
         onSave={vi.fn(() => true)}
       />,
     )
+  it('keeps freshness guidance current while leaving pour navigation manual', () => {
+    vi.setSystemTime(new Date(2026, 0, 24, 23, 59, 59))
+    render(
+      <Brew
+        recipe={{ ...DEFAULT_RECIPE, roastDate: '2026-01-01', roastProfile: 'light' }}
+        autoStart={false}
+        wakeDefault={false}
+        onExit={vi.fn()}
+        onSave={vi.fn(() => true)}
+      />,
+    )
+    expect(screen.getByText('Recommended wait between pours')).toHaveTextContent('45 seconds')
+    act(() => vi.advanceTimersByTime(1100))
+    expect(screen.getByText('Recommended wait between pours')).toHaveTextContent('30 seconds')
+    fireEvent.click(screen.getByRole('button', { name: 'Next pour' }))
+    expect(screen.getByLabelText('Scale target 195 grams')).toBeInTheDocument()
+    expect(screen.getByLabelText('Elapsed brew time')).toHaveTextContent('00:00')
+    fireEvent.click(screen.getByRole('button', { name: 'Resume timer' }))
+    act(() => vi.advanceTimersByTime(60000))
+    expect(screen.getByLabelText('Scale target 195 grams')).toBeInTheDocument()
+    expect(screen.getByText('Recommended wait between pours')).toHaveTextContent('30 seconds')
+  })
+
   it('displays correct cumulative targets and preserves timer through pour navigation', () => {
     start()
     expect(screen.getByLabelText('Scale target 75 grams')).toBeInTheDocument()

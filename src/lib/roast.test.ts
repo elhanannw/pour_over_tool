@@ -2,6 +2,27 @@ import { describe, expect, it } from 'vitest'
 import { isRoastDate, isRoastProfile, localDate, ROAST_PROFILES, roastWindow } from './roast'
 
 describe('roast calendar guidance', () => {
+  describe.each(ROAST_PROFILES)('$label pour timing', ({ id, restDays }) => {
+    it.each([
+      [-1, null],
+      [0, 45],
+      [9, 45],
+      [10, 30],
+      [19, 30],
+      [20, 20],
+      [100, 20],
+    ])('recommends %s days after optimal as %s seconds', (days, seconds) => {
+      const today = new Date(Date.UTC(2026, 0, 1 + restDays + days)).toISOString().slice(0, 10)
+      expect(roastWindow('2026-01-01', id, today)?.pourDelaySeconds).toBe(seconds)
+    })
+  })
+
+  it('counts pour-delay boundaries across leap days and DST dates', () => {
+    expect(roastWindow('2024-02-15', 'light', '2024-03-09')?.pourDelaySeconds).toBe(45)
+    expect(roastWindow('2024-02-15', 'light', '2024-03-10')?.pourDelaySeconds).toBe(30)
+    expect(roastWindow('2024-02-15', 'light', '2024-03-20')?.pourDelaySeconds).toBe(20)
+  })
+
   it.each(ROAST_PROFILES)('$label becomes optimal after $restDays days', ({ id, restDays }) => {
     const before = `2026-01-${String(restDays).padStart(2, '0')}`
     const ready = `2026-01-${String(restDays + 1).padStart(2, '0')}`

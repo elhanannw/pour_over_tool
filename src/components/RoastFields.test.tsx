@@ -7,6 +7,38 @@ import { readEditor, readLibrary, writeEditor } from '../lib/storage'
 afterEach(() => vi.useRealTimers())
 
 describe('optional roast inputs and guidance', () => {
+  it('requires both roast details and waits for the optimal date before recommending a delay', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 0, 14, 12))
+    render(<App />)
+    expect(screen.queryByText('Recommended wait between pours')).not.toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Roast date'), { target: { value: '2026-01-01' } })
+    expect(screen.queryByText('Recommended wait between pours')).not.toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Roast profile'), { target: { value: 'light' } })
+    expect(screen.getByText('Resting')).toBeInTheDocument()
+    expect(screen.queryByText('Recommended wait between pours')).not.toBeInTheDocument()
+    vi.setSystemTime(new Date(2026, 0, 15, 12))
+    fireEvent.focus(window)
+    expect(screen.getByText('Recommended wait between pours')).toHaveTextContent('45 seconds')
+    fireEvent.change(screen.getByLabelText('Roast date'), { target: { value: '' } })
+    expect(screen.queryByText('Recommended wait between pours')).not.toBeInTheDocument()
+  })
+
+  it('updates the wait at local midnight and when the app regains focus', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 0, 24, 23, 59, 59))
+    writeEditor({ ...DEFAULT_RECIPE, roastDate: '2026-01-01', roastProfile: 'light' })
+    render(<App />)
+    expect(screen.getByText('Recommended wait between pours')).toHaveTextContent('45 seconds')
+    act(() => vi.advanceTimersByTime(1100))
+    expect(screen.getByText('Recommended wait between pours')).toHaveTextContent('30 seconds')
+    vi.setSystemTime(new Date(2026, 1, 4, 12))
+    fireEvent.focus(window)
+    expect(screen.getByText('Recommended wait between pours')).toHaveTextContent('20 seconds')
+    fireEvent.change(screen.getByLabelText('Roast profile'), { target: { value: '' } })
+    expect(screen.queryByText('Recommended wait between pours')).not.toBeInTheDocument()
+  })
+
   it('updates the temperature for every profile without requiring a roast date', () => {
     render(<App />)
     expect(screen.queryByText('Recommended water temperature')).not.toBeInTheDocument()
