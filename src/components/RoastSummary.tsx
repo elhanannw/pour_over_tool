@@ -1,5 +1,6 @@
 import type { Recipe } from '../lib/recipe'
 import { ROAST_PROFILES, roastWindow } from '../lib/roast'
+import BrewTemperature from './BrewTemperature'
 
 const formatDate = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString(undefined, {
@@ -34,6 +35,7 @@ export default function RoastSummary({ recipe, today }: { recipe: Recipe; today:
           </span>
         )}
       </p>
+      <BrewTemperature profile={recipe.roastProfile} />
       {window ? (
         <div className={`roast-status roast-status--${window.state}`}>
           <strong>

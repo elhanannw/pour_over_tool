@@ -9,6 +9,7 @@ A mobile-first pour-over coffee app for designing recipes and following precise,
 - Guided Brew Mode with manual pour progression and a pauseable timer.
 - Saved recipes, brew history, tasting notes and JSON backups.
 - Optional roast dates and profiles with colour-coded resting and brew-window guidance.
+- Recommended water temperature by roast profile: light 95°C, medium light 93°C, medium 91°C, medium dark 89°C and dark 85°C.
 - Light and dark themes, installable PWA support and offline brewing.
 
 The default recipe uses 15g coffee and 255g water. Its three pours add 75g, 120g and 60g, giving scale targets of **75g, 195g and 255g**.

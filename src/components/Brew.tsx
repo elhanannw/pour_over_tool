@@ -12,6 +12,7 @@ import {
   Timer,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import BrewTemperature from './BrewTemperature'
 import type { Recipe } from '../lib/recipe'
 import { fmt, POUR_COLORS, pours, totalUnits } from '../lib/recipe'
 import { elapsed, formatTime, newClock, pauseClock, resumeClock } from '../lib/timer'
@@ -143,6 +144,7 @@ export default function Brew({
               </div>
             ))}
           </div>
+          <BrewTemperature profile={recipe.roastProfile} />
           <RoasterNotes notes={recipe.roasterNotes} />
           <label className="input-label" htmlFor="tasting-notes">
             Tasting notes
@@ -220,6 +222,7 @@ export default function Brew({
           <span /> BREW MODE
         </span>
       </div>
+      <BrewTemperature profile={recipe.roastProfile} />
       <div className="brew-progress" aria-label={`Pour ${index + 1} of ${sequence.length}`}>
         {sequence.map((p, i) => (
           <div key={i} className={i < index ? 'complete' : i === index ? 'current' : ''}>

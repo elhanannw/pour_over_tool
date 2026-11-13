@@ -7,6 +7,25 @@ import { readEditor, readLibrary, writeEditor } from '../lib/storage'
 afterEach(() => vi.useRealTimers())
 
 describe('optional roast inputs and guidance', () => {
+  it('updates the temperature for every profile without requiring a roast date', () => {
+    render(<App />)
+    expect(screen.queryByText('Recommended water temperature')).not.toBeInTheDocument()
+    for (const [profile, temperature] of [
+      ['light', '95°C'],
+      ['medium-light', '93°C'],
+      ['medium', '91°C'],
+      ['medium-dark', '89°C'],
+      ['dark', '85°C'],
+    ]) {
+      fireEvent.change(screen.getByLabelText('Roast profile'), { target: { value: profile } })
+      expect(screen.getByText('Recommended water temperature')).toHaveTextContent(temperature)
+      expect(readEditor().units).toEqual(DEFAULT_RECIPE.units)
+    }
+    fireEvent.change(screen.getByLabelText('Roast profile'), { target: { value: '' } })
+    fireEvent.change(screen.getByLabelText('Roast date'), { target: { value: '2020-01-01' } })
+    expect(screen.queryByText('Recommended water temperature')).not.toBeInTheDocument()
+  })
+
   it('saves, clears and restores optional details without changing the pour plan', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(2026, 0, 15, 12))
