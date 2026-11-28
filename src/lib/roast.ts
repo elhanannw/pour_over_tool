@@ -1,9 +1,9 @@
 export const ROAST_PROFILES = [
-  { id: 'light', label: 'Light', restDays: 14 },
-  { id: 'medium-light', label: 'Medium light', restDays: 12 },
-  { id: 'medium', label: 'Medium', restDays: 10 },
-  { id: 'medium-dark', label: 'Medium dark', restDays: 7 },
-  { id: 'dark', label: 'Dark', restDays: 5 },
+  { id: 'light', label: 'Light', restDays: 14, brewTempC: 95 },
+  { id: 'medium-light', label: 'Medium light', restDays: 12, brewTempC: 93 },
+  { id: 'medium', label: 'Medium', restDays: 10, brewTempC: 91 },
+  { id: 'medium-dark', label: 'Medium dark', restDays: 7, brewTempC: 89 },
+  { id: 'dark', label: 'Dark', restDays: 5, brewTempC: 85 },
 ] as const
 
 export type RoastProfile = (typeof ROAST_PROFILES)[number]['id']
