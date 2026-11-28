@@ -12,6 +12,7 @@ import {
   Timer,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import BrewGuidance from './BrewGuidance'
 import RoastSummary from './RoastSummary'
 import type { Recipe } from '../lib/recipe'
 import { fmt, POUR_COLORS, pours, totalUnits } from '../lib/recipe'
@@ -224,7 +225,7 @@ export default function Brew({
           <span /> BREW MODE
         </span>
       </div>
-      <RoastSummary recipe={recipe} today={today} />
+      <BrewGuidance recipe={recipe} today={today} />
       <div className="brew-progress" aria-label={`Pour ${index + 1} of ${sequence.length}`}>
         {sequence.map((p, i) => (
           <div key={i} className={i < index ? 'complete' : i === index ? 'current' : ''}>
@@ -319,6 +320,12 @@ export default function Brew({
           </button>
         )}
       </div>
+      {(recipe.roastDate || recipe.roastProfile) && (
+        <details className="brew-roast-details">
+          <summary>Roast details</summary>
+          <RoastSummary recipe={recipe} today={today} />
+        </details>
+      )}
       <div className="wake-setting">
         <Monitor size={16} />
         <Toggle checked={wake} onChange={setWake} label="Keep screen awake" />

@@ -48,7 +48,7 @@ test('water temperature follows the roast profile through saving, brewing and ba
   await page.getByRole('button', { name: 'Load recipe', exact: true }).click()
   await expect(recommendation).toHaveText('Recommended water temperature 93°C')
   await page.getByRole('button', { name: 'Start brewing', exact: true }).click()
-  await expect(recommendation).toHaveText('Recommended water temperature 93°C')
+  await expect(page.getByRole('group', { name: 'Brew guidance' })).toContainText('Water 93°C')
   await page.screenshot({
     path: `verification/${testInfo.project.name}-temperature-brew.png`,
     fullPage: true,

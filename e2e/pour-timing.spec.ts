@@ -15,7 +15,8 @@ test('pour waits follow local-date boundaries and resting beans have no recommen
   await expect(page.getByText('Resting', { exact: true })).toBeVisible()
   await expect(wait).toHaveCount(0)
   await page.getByRole('button', { name: 'Start brewing', exact: true }).click()
-  await expect(page.getByText('Resting', { exact: true })).toBeVisible()
+  const guidance = page.getByRole('group', { name: 'Brew guidance' })
+  await expect(guidance.getByText('Resting', { exact: true })).toBeVisible()
   await expect(wait).toHaveCount(0)
   await page.getByRole('button', { name: 'Back to editor', exact: true }).click()
   for (const [date, seconds] of [
@@ -47,11 +48,11 @@ test('pour waits follow local-date boundaries and resting beans have no recommen
   })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.getByRole('button', { name: 'Start brewing', exact: true }).click()
-  await expect(wait).toHaveText('Recommended wait between pours 20 seconds')
+  await expect(guidance).toContainText('Wait 20s between pours')
   await expect(page.getByLabel('Scale target 75 grams', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Next pour', exact: true }).click()
   await expect(page.getByLabel('Scale target 195 grams', { exact: true })).toBeVisible()
-  await expect(wait).toHaveText('Recommended wait between pours 20 seconds')
+  await expect(guidance).toContainText('Wait 20s between pours')
   await page.screenshot({
     path: `verification/${testInfo.project.name}-pour-timing-brew.png`,
     fullPage: true,
@@ -89,7 +90,9 @@ test('saved and backed-up roast details recalculate waits as beans age', async (
   await page.getByRole('button', { name: 'Load recipe', exact: true }).click()
   await expect(wait).toHaveText('Recommended wait between pours 20 seconds')
   await page.getByRole('button', { name: 'Start brewing', exact: true }).click()
-  await expect(wait).toHaveText('Recommended wait between pours 20 seconds')
+  await expect(page.getByRole('group', { name: 'Brew guidance' })).toContainText(
+    'Wait 20s between pours',
+  )
   await page.getByRole('button', { name: 'Finish brew', exact: true }).click()
   await expect(wait).toHaveText('Recommended wait between pours 20 seconds')
   await page.getByRole('button', { name: 'Save completed brew', exact: true }).click()
