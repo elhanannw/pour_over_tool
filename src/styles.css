@@ -338,7 +338,8 @@ h1 em {
 .roast-summary {
   margin: 14px 0;
 }
-.brew-temperature {
+.brew-temperature,
+.pour-delay {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -348,7 +349,8 @@ h1 em {
   font-size: 12px;
   line-height: 1.6;
 }
-.brew-temperature strong {
+.brew-temperature strong,
+.pour-delay strong {
   color: var(--text);
   font-size: 16px;
 }
@@ -1510,6 +1512,32 @@ textarea {
   margin: 0 auto;
   padding-bottom: 35px;
 }
+.brew-guidance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.brew-guidance strong {
+  color: var(--text);
+  font-size: 14px;
+}
+.brew-roast-details {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.brew-roast-details summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
 .brew-topline {
   display: flex;
   justify-content: space-between;
@@ -2508,6 +2536,48 @@ textarea {
   .ratio-value input {
     width: 60px;
     font-size: 22px;
+  }
+}
+@media (max-width: 580px) and (max-height: 700px) {
+  .brew-topline {
+    margin: 8px 0;
+  }
+  .brew-guidance {
+    margin-bottom: 8px;
+  }
+  .brew-progress {
+    margin-bottom: 10px;
+  }
+  .brew-progress > div {
+    gap: 3px;
+    padding-bottom: 6px;
+  }
+  .brew-target-card {
+    padding: 16px;
+  }
+  .water-to-add {
+    margin-top: 12px;
+  }
+  .scale-label {
+    margin-top: 14px;
+  }
+  .scale-number {
+    font-size: 86px;
+    line-height: 1.1;
+  }
+  .brew-instruction {
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+  .brew-clock {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .brew-navigation {
+    margin-top: 12px;
+  }
+  .brew-navigation button {
+    min-height: 48px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

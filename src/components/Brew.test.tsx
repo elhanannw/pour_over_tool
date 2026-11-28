@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Brew from './Brew'
 import { DEFAULT_RECIPE } from '../lib/recipe'
@@ -19,6 +19,50 @@ describe('brew interactions', () => {
         onSave={vi.fn(() => true)}
       />,
     )
+  it('keeps freshness guidance current while leaving pour navigation manual', () => {
+    vi.setSystemTime(new Date(2026, 0, 24, 23, 59, 59))
+    render(
+      <Brew
+        recipe={{ ...DEFAULT_RECIPE, roastDate: '2026-01-01', roastProfile: 'light' }}
+        autoStart={false}
+        wakeDefault={false}
+        onExit={vi.fn()}
+        onSave={vi.fn(() => true)}
+      />,
+    )
+    const guidance = screen.getByRole('group', { name: 'Brew guidance' })
+    expect(guidance).toHaveTextContent('Water 95°C')
+    expect(guidance).toHaveTextContent('Wait 45s between pours')
+    expect(screen.getByText('Roast details').closest('details')).not.toHaveAttribute('open')
+    act(() => vi.advanceTimersByTime(1100))
+    expect(guidance).toHaveTextContent('Wait 30s between pours')
+    fireEvent.click(screen.getByRole('button', { name: 'Next pour' }))
+    expect(screen.getByLabelText('Scale target 195 grams')).toBeInTheDocument()
+    expect(screen.getByLabelText('Elapsed brew time')).toHaveTextContent('00:00')
+    fireEvent.click(screen.getByRole('button', { name: 'Resume timer' }))
+    act(() => vi.advanceTimersByTime(60000))
+    expect(screen.getByLabelText('Scale target 195 grams')).toBeInTheDocument()
+    expect(guidance).toHaveTextContent('Wait 30s between pours')
+  })
+
+  it('shows resting beans without a wait in the compact guidance', () => {
+    vi.setSystemTime(new Date(2026, 0, 14, 12))
+    render(
+      <Brew
+        recipe={{ ...DEFAULT_RECIPE, roastDate: '2026-01-01', roastProfile: 'light' }}
+        autoStart={false}
+        wakeDefault={false}
+        onExit={vi.fn()}
+        onSave={vi.fn(() => true)}
+      />,
+    )
+    const guidance = screen.getByRole('group', { name: 'Brew guidance' })
+    expect(within(guidance).getByText('Resting')).toBeInTheDocument()
+    expect(guidance).toHaveTextContent('Water 95°C')
+    expect(within(guidance).queryByText(/Wait/)).not.toBeInTheDocument()
+    expect(screen.getByText('Roast details').closest('details')).not.toHaveAttribute('open')
+  })
+
   it('displays correct cumulative targets and preserves timer through pour navigation', () => {
     start()
     expect(screen.getByLabelText('Scale target 75 grams')).toBeInTheDocument()

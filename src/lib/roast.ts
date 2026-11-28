@@ -47,6 +47,10 @@ export function roastWindow(roastDate: string, roastProfile: RoastProfile, today
   const restUntil = new Date(roasted.getTime() + profile.restDays * DAY).toISOString().slice(0, 10)
   const yellowFrom = addMonths(roasted, 2)
   const redFrom = addMonths(roasted, 3)
+  const ageDays = Math.round((current.getTime() - roasted.getTime()) / DAY)
+  const daysSinceOptimal = ageDays - profile.restDays
+  const pourDelaySeconds =
+    daysSinceOptimal < 0 ? null : daysSinceOptimal >= 20 ? 20 : daysSinceOptimal >= 10 ? 30 : 45
   const state: RoastState =
     today >= redFrom
       ? 'red'
@@ -60,7 +64,8 @@ export function roastWindow(roastDate: string, roastProfile: RoastProfile, today
     restUntil,
     yellowFrom,
     redFrom,
-    ageDays: Math.round((current.getTime() - roasted.getTime()) / DAY),
+    ageDays,
     restDays: profile.restDays,
+    pourDelaySeconds,
   }
 }

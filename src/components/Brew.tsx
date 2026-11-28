@@ -12,10 +12,12 @@ import {
   Timer,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import BrewTemperature from './BrewTemperature'
+import BrewGuidance from './BrewGuidance'
+import RoastSummary from './RoastSummary'
 import type { Recipe } from '../lib/recipe'
 import { fmt, POUR_COLORS, pours, totalUnits } from '../lib/recipe'
 import { elapsed, formatTime, newClock, pauseClock, resumeClock } from '../lib/timer'
+import { useLocalDate } from '../lib/useLocalDate'
 import type { BrewRecord } from '../lib/storage'
 import { Toggle } from './Controls'
 import PourBar from './PourBar'
@@ -42,6 +44,7 @@ export default function Brew({
   onExit: () => void
   onSave: (brew: BrewRecord) => boolean
 }) {
+  const today = useLocalDate()
   const [index, setIndex] = useState(0)
   const [clock, setClock] = useState(() => newClock(autoStart))
   const [, tick] = useState(0)
@@ -144,7 +147,7 @@ export default function Brew({
               </div>
             ))}
           </div>
-          <BrewTemperature profile={recipe.roastProfile} />
+          <RoastSummary recipe={recipe} today={today} />
           <RoasterNotes notes={recipe.roasterNotes} />
           <label className="input-label" htmlFor="tasting-notes">
             Tasting notes
@@ -222,7 +225,7 @@ export default function Brew({
           <span /> BREW MODE
         </span>
       </div>
-      <BrewTemperature profile={recipe.roastProfile} />
+      <BrewGuidance recipe={recipe} today={today} />
       <div className="brew-progress" aria-label={`Pour ${index + 1} of ${sequence.length}`}>
         {sequence.map((p, i) => (
           <div key={i} className={i < index ? 'complete' : i === index ? 'current' : ''}>
@@ -317,6 +320,12 @@ export default function Brew({
           </button>
         )}
       </div>
+      {(recipe.roastDate || recipe.roastProfile) && (
+        <details className="brew-roast-details">
+          <summary>Roast details</summary>
+          <RoastSummary recipe={recipe} today={today} />
+        </details>
+      )}
       <div className="wake-setting">
         <Monitor size={16} />
         <Toggle checked={wake} onChange={setWake} label="Keep screen awake" />
